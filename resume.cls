@@ -43,6 +43,12 @@
 \def \name#1{\def\@name{#1}} % Defines the \name command to set name
 \def \@name {} % Sets \@name to empty by default
 
+% Optional lines around the name, for application-specific headers
+\let \@doctype \relax
+\let \@program \relax
+\def \doctype#1{\def\@doctype{#1}} % Printed above the name
+\def \program#1{\def\@program{#1}} % Printed below the name
+
 \def \addressSep {$\diamond$} % Set default address separator to a diamond
 
 % One, two or three address lines can be specified 
@@ -87,7 +93,11 @@
 \let\ori@document=\document
 \renewcommand{\document}{
   \ori@document  % Begin document
+  \@ifundefined{@doctype}{}{ % Print the document type if specified
+    \printaddress{\textbf{\@doctype}}}
   \printname % Print the name specified with \name
+  \@ifundefined{@program}{}{ % Print the graduate program if specified
+    \printaddress{\textit{\@program}}}
   \@ifundefined{@addressone}{}{ % Print the first address if specified
     \printaddress{\@addressone}}
   \@ifundefined{@addresstwo}{}{ % Print the second address if specified
@@ -136,4 +146,4 @@
 \def\addressskip{\smallskip} % The space between the two address (or phone/email) lines
 \def\sectionlineskip{\medskip} % The space above the horizontal line for each section 
 \def\nameskip{\medskip} % The space after your name at the top
-\def\sectionskip{\medskip} % The space after the heading section
+\def\sectionskip{\smallskip} % The space after the heading section
