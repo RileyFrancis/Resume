@@ -147,3 +147,20 @@
 \def\sectionlineskip{\medskip} % The space above the horizontal line for each section 
 \def\nameskip{\medskip} % The space after your name at the top
 \def\sectionskip{\smallskip} % The space after the heading section
+
+%----------------------------------------------------------------------------------------
+%	WEBSITE HOOKS: read by _plugins/latex_cv.rb, which builds the /cv/ page from
+%	resume.tex. None of these change the normal PDF.
+%----------------------------------------------------------------------------------------
+
+% Content shown on the website only (extra entries, bullets, notes). The PDF
+% drops it entirely, so it costs no space on the one-page resume.
+\newcommand{\webonly}[1]{}
+
+% A link on the website; plain text in the PDF.
+\newcommand{\weblink}[2]{#2}
+
+% Left out of the public copy of the PDF that the website builds (compiled
+% with \publicversion defined) and never shown on the page itself. A normal
+% compile keeps it, for the copy you send directly.
+\newcommand{\private}[1]{\ifdefined\publicversion\else#1\fi}
